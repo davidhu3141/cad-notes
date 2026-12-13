@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "checks_passed": 22,
+  "checks_total": 22,
+  "elapsed_seconds": 1.51,
+  "results": [
+    {
+      "check": "box: valid single solid",
+      "passed": true,
+      "solid_count": 1,
+      "volume_mm3": 54287.250745
+    },
+    {
+      "check": "locator_print: valid single solid",
+      "passed": true,
+      "solid_count": 1,
+      "volume_mm3": 17270.278428
+    },
+    {
+      "check": "locator_installed: valid single solid",
+      "passed": true,
+      "solid_count": 1,
+      "volume_mm3": 17270.278428
+    },
+    {
+      "check": "outer dimensions follow F plus outward wall offset",
+      "passed": true,
+      "bounding_box_mm": [
+        52.8,
+        194.3,
+        17.5
+      ]
+    },
+    {
+      "check": "reference cell count matches slot count",
+      "passed": true,
+      "battery_count": 15
+    },
+    {
+      "check": "all reference batteries clear the holder solid",
+      "passed": true,
+      "max_intersection_mm3": 0
+    },
+    {
+      "check": "all batteries contact their groove bottoms",
+      "passed": true,
+      "max_distance_mm": 0.0
+    },
+    {
+      "check": "neighboring batteries retain requested gap",
+      "passed": true,
+      "minimum_gap_mm": 2.0
+    },
+    {
+      "check": "groove arcs are shallow and separated by flat lands",
+      "passed": true,
+      "depth_mm": 2.5,
+      "radius_mm": 5.5,
+      "horizontal_land_mm": 3.280456
+    },
+    {
+      "check": "two stacked holders have no solid overlap",
+      "passed": true,
+      "max_intersection_mm3": 0
+    },
+    {
+      "check": "upper glue plate contacts lower locating rim",
+      "passed": true,
+      "contact_distance_mm": 0.0
+    },
+    {
+      "check": "stacked upper locator clears all lower batteries",
+      "passed": true,
+      "max_intersection_mm3": 0,
+      "vertical_envelope_clearance_mm": 2.1
+    },
+    {
+      "check": "glued locator does not overlap holder body",
+      "passed": true
+    },
+    {
+      "check": "holder_body: STL watertight and correctly oriented",
+      "passed": true,
+      "triangle_count": 4400
+    },
+    {
+      "check": "holder_body: STEP round-trip preserves solid and volume",
+      "passed": true,
+      "volume_delta_mm3": -0.0
+    },
+    {
+      "check": "bottom_locator: STL watertight and correctly oriented",
+      "passed": true,
+      "triangle_count": 2372
+    },
+    {
+      "check": "bottom_locator: STEP round-trip preserves solid and volume",
+      "passed": true,
+      "volume_delta_mm3": 0.0
+    },
+    {
+      "check": "count=1: regenerates valid fitting geometry",
+      "passed": true,
+      "outer_width_mm": 19.3
+    },
+    {
+      "check": "count=3: regenerates valid fitting geometry",
+      "passed": true,
+      "outer_width_mm": 44.3
+    },
+    {
+      "check": "invalid parameter rejected: zero count",
+      "passed": true
+    },
+    {
+      "check": "invalid parameter rejected: semicircle instead of shallow arc",
+      "passed": true
+    },
+    {
+      "check": "invalid parameter rejected: locator bottoms out",
+      "passed": true
+    }
+  ],
+  "not_verified": [
+    "Physical print fit and printer-specific tolerances",
+    "Glue adhesion and long-term load capacity",
+    "Strength of the 0.4 mm plate",
+    "Arbitrary parameter combinations beyond tested cases"
+  ]
+}

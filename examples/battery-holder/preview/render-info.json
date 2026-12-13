@@ -1,0 +1,14 @@
+{
+  "renderer": "PyVista / VTK",
+  "pyvista": "0.49.3",
+  "vtk": "(9, 7, 2)",
+  "geometry": "Tessellated directly from build123d B-rep, 0.035 mm linear tolerance",
+  "views": [
+    "empty_holder.png",
+    "loaded_holder.png",
+    "print_layout.png",
+    "stacked_holders.png",
+    "stack_section.png"
+  ],
+  "stack_section": "CAD meshes cut at y=0 and capped; reference batteries included"
+}

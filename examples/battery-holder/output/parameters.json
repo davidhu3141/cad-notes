@@ -1,0 +1,38 @@
+{
+  "units": "mm",
+  "parameters": {
+    "battery_count": 15,
+    "battery_diameter": 10.5,
+    "battery_length": 44.5,
+    "button_length": 1.0,
+    "button_radius": 1.9,
+    "battery_gap": 2.0,
+    "end_padding": 1.75,
+    "side_padding": 2.0,
+    "support_end_inset": 7.5,
+    "base_thickness": 2.0,
+    "wall_thickness": 2.4,
+    "h_inner_high": 4.0,
+    "h_inner_low": 1.5,
+    "groove_radial_clearance": 0.25,
+    "wall_above_battery": 1.5,
+    "rim_height": 2.0,
+    "locator_height": 1.4,
+    "locator_clearance": 0.25,
+    "locator_tip_inset": 0.6,
+    "glue_plate_thickness": 0.4,
+    "print_gap": 12.0
+  },
+  "derived": {
+    "length": 48.0,
+    "width": 189.5,
+    "outer_length": 52.8,
+    "outer_width": 194.3,
+    "groove_depth": 2.5,
+    "horizontal_land": 3.280455542707113,
+    "battery_top": 12.0,
+    "wall_top": 13.5,
+    "rim_top": 15.5,
+    "stack_pitch": 17.9
+  }
+}
