@@ -23,3 +23,11 @@
 [閱讀木棒支架的對話與成果](stool-bracket.md)
 
 ![加入四個平底腳套的完整支架](stool-bracket/stool-with-feet-perspective.png)
+
+## 望遠鏡的兩段剖半夾持外殼
+
+以凹凸齒配合鏡筒圓盤，兩段十二邊形外殼各剖半橫印；包含實物照片、六邊形試印回饋、壁厚與定位榫的修正。
+
+[閱讀望遠鏡夾持器的對話與成果](telescope-clamps.md)
+
+![最新配合修正版的四片望遠鏡夾持半殼](telescope-clamps/cylinder-clamps-fit035-comparison.png)
