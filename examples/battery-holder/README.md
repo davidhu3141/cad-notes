@@ -6,6 +6,19 @@
 
 先前的 HTML、教學註解與頁面生成工具保留為早期展示檔案，後續再由 Markdown 延伸。
 
+## 模型步驟預覽（試作）
+
+目前另以本例試做共用的 `save_step` 與 Three.js viewer。從 repo 根目錄，以裝有本例依賴的 Python 執行：
+
+```powershell
+python examples/battery-holder/preview.py
+python -m cad_preview start examples/battery-holder
+```
+
+Agent 取得網址後開啟預覽，使用者不需手動管理服務。六個 step 包含底板、凹槽與外牆、定位框、分開列印、裝配與電池、兩盒堆疊；可切換、播放、選取、隱藏及修改顯示名稱。全部載入後，server 停止仍能操作。
+
+`preview.py` 只生成 Git 忽略的 `.cad-preview/replay.json`，不覆寫原有 STEP／STL 或成果 Markdown。模型建構函式的 `recorder` 為選填，不啟用時維持原本建模流程。完整 API、生命週期與限制見 [共用預覽說明](../../cad_preview/README.md)。
+
 ## 重現
 
 本次在 Windows、Python 3.13.3 執行。以下指令從這個 example 的目錄執行：

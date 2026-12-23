@@ -116,13 +116,33 @@ def rounded_profile(p, inward=0.0):
     )
 
 
-def build_model(p=Parameters()):
+def build_model(p=Parameters(), *, recorder=None):
     p.validate()
+
+    def save_step(title, objects, description, step_id):
+        if recorder is None:
+            return
+        labels, colors = {}, {}
+        for object_id in objects:
+            key = object_id.removeprefix("upper-")
+            prefix = "上層 · " if object_id.startswith("upper-") else ""
+            if key == "holder":
+                labels[object_id], colors[object_id] = prefix + "電池盒", "#4b806d"
+            elif key == "locator":
+                labels[object_id], colors[object_id] = prefix + "底部定位件", "#c99450"
+            else:
+                labels[object_id] = prefix + f"參考電池 {int(key.removeprefix('battery-')):02d}"
+                colors[object_id] = "#87929d"
+        recorder.save_step(title, objects=objects, description=description,
+                           step_id=step_id, labels=labels, colors=colors)
+
     c1 = rounded_profile(p)
     c2 = rounded_profile(p, p.wall_thickness / 2)
     f = Rectangle(p.length, p.width)
 
     base = Pos(0, 0, -p.base_thickness) * extrude(c1, p.base_thickness)
+    save_step("建立底板", {"holder": base},
+              "以 F 為 z = 0 的參考面，底板向下延伸；底板外緣與外牆外輪廓齊平。", "base")
     walls = extrude(c1 - f, p.wall_top)
     rim = Pos(0, 0, p.wall_top) * extrude(c1 - c2, p.rim_height)
     support_length = p.length - 2 * p.support_end_inset
@@ -132,9 +152,14 @@ def build_model(p=Parameters()):
         cutter = Pos(0, p.battery_y(index), p.h_inner_low + p.groove_radius) * Cylinder(
             p.groove_radius, support_length + 2, rotation=(0, 90, 0))
         support = support - cutter
-    box = base + walls + support + rim
+    body = base + walls + support
+    save_step("凹槽承托與外牆", {"holder": body},
+              f"中央承托切出 {p.battery_count} 道淺圓弧槽，槽間保留水平段；外牆高於電池。", "grooves")
+    box = body + rim
     box.label = "battery_holder_body"
     box.color = Color(0.20, 0.43, 0.34)
+    save_step("加入堆疊定位框", {"holder": box},
+              "在外牆頂面加入細框，保留中央開口，供另一盒的底部定位件插入。", "rim")
 
     # Build this separate printable part plate-down. Its installed pose is inverted.
     plate = extrude(c1, p.glue_plate_thickness)
@@ -147,6 +172,10 @@ def build_model(p=Parameters()):
     locator_print.color = Color(0.83, 0.59, 0.29)
     locator_installed = Pos(0, 0, -p.base_thickness) * Rot(180, 0, 0) * locator_print
     locator_installed.label = "bottom_locator_installed"
+    save_step("定位件分開列印", {
+        "holder": Pos(0, 0, p.base_thickness) * box,
+        "locator": Pos(p.length + 2 * p.wall_thickness + p.print_gap, 0, 0) * locator_print,
+    }, f"底部定位件翻面放在盒體旁，{p.glue_plate_thickness:g} mm 薄片朝下，兩件均以底面 z = 0 擺放。", "print-layout")
 
     # Reference battery: conservative cylindrical body plus a reduced positive button.
     body_length = p.battery_length - p.button_length
@@ -161,6 +190,15 @@ def build_model(p=Parameters()):
         battery.label = f"reference_AAA_{index + 1:02d}"
         battery.color = Color(0.72, 0.73, 0.74)
         batteries.append(battery)
+    assembled = {"holder": box, "locator": locator_installed,
+                 **{f"battery-{index + 1:02d}": battery for index, battery in enumerate(batteries)}}
+    save_step("裝配與電池預覽", assembled,
+              f"定位件翻回安裝姿態，黏合於盒底；加入 {p.battery_count} 顆簡化 AAA 電池檢查擺放。", "assembled")
+    if recorder is not None:
+        stacked = {**assembled, **{f"upper-{key}": Pos(0, 0, p.stack_pitch) * shape
+                                  for key, shape in assembled.items()}}
+        save_step("兩盒堆疊", stacked,
+                  "上層薄片接觸下層定位框，凸起進入框內；此處供觀察裝配，幾何間隙另由 validate.py 檢查。", "stacked")
     return {
         "box": box, "locator_print": locator_print,
         "locator_installed": locator_installed,

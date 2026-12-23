@@ -21,11 +21,12 @@
 
 ### 建模步驟與共用預覽
 
-詳細方向與尚未定案的提案見 [modeling-preview.md](modeling-preview.md)。以下都尚未實作；不影響既有成果的 Markdown 匯入流程。
+詳細方向與尚未定案的提案見 [modeling-preview.md](modeling-preview.md)，電池盒試作的使用方式見 [共用預覽說明](../cad_preview/README.md)。不影響既有成果的 Markdown 匯入流程；repo 內模型做到差不多，再整理成果至 `showcase/`。
 
-- [ ] 以電池盒驗證 `save_step` 完整場景快照、穩定物件 ID 與簡短說明。
-- [ ] 評估共用 viewer，驗證物件選取、改名與 step replay；API 與套件驗證後再定案。
-- [ ] 建立共用服務入口：各專案與 worktree 獨立服務，Agent 自動啟動、沿用、查詢及停止，處理 port 與殘留程序紀錄。
-- [ ] 驗證前端完整載入後，server 停止仍可操作全部 step；不放關閉按鈕，顯示停止狀態與重新整理提示。
-- [ ] 驗證閒置自動關閉，以及 Agent 更新資料後重新啟動、前端重新連線與載入新版的流程。
-- [ ] 驗證兩個 worktree 同時預覽互不影響，再將必要的 step 工作規範整理到 `rules/`。
+- [x] 以電池盒驗證 `save_step` 完整場景快照、穩定物件 ID 與簡短說明。
+- [x] 先以本機固定版本的 Three.js 試作共用 viewer，驗證物件選取、改名與 step replay；套件建議值仍未定案。
+- [x] 建立共用服務入口：各專案與 worktree 獨立服務，Agent 自動啟動、沿用、查詢及停止，處理 port 與殘留程序紀錄。
+- [x] 驗證前端完整載入後，server 停止仍可操作全部 step；不放關閉按鈕，顯示停止狀態與重新整理提示。
+- [x] 驗證閒置自動關閉，以及服務重啟後前端重新連線、模型資料更新後載入新版的流程。
+- [x] 驗證主 checkout 與試作 worktree 同時預覽互不影響，並將使用共用預覽時的 step 工作規範整理到 `rules/`。
+- [ ] 評估子專案共用同一服務與顯示 Markdown 的方式；目前只記錄想法，不立即取代各專案獨立服務。

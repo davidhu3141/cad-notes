@@ -13,13 +13,15 @@
 - `showcase/IMPORTING.md` 提供其他對話匯入的公開指引，根目錄 `AGENTS.md` 提供閱讀入口。
 - `examples/` 內已有的程式、輸出、HTML 與教學檔案先保留；成果頁以 `showcase/` 的 Markdown 為主要紀錄。
 
-## Repo 內建模與預覽：新增方向，尚未實作
+## Repo 內建模與預覽：電池盒試作中
 
 既有成果繼續走 Markdown 匯入；使用 repo 建模的專案可在 worktree 中進行，未來依規範記錄 step，使用共用前端選取物件與 replay。共用 viewer 與 server 程式碼，但各專案與 worktree 各開自己的服務，由 Agent 管理。
 
 前端完整載入後應可在 server 停止時繼續操作。服務閒置自動關閉，前端不放關閉按鈕，只顯示停止狀態與重新整理的限制；Agent 更新資料時再啟動服務。API、套件、閒置時間與重新連線機制尚待驗證。
 
-完整討論與提案見 [modeling-preview.md](modeling-preview.md)。這些開發方向尚未成為公開建模規範，也不追溯要求既有成果補做 step。
+完整討論與提案見 [modeling-preview.md](modeling-preview.md)，試作介面與重現方式見 [共用預覽說明](../cad_preview/README.md)。模型做到差不多再整理到 `showcase/`，step 不必同步轉成成果對話。先以電池盒試作，不追溯要求既有成果補做 step。
+
+David 也提出未來可考慮多專案共用服務，並在服務中顯示 Markdown；目前只記錄為後續選項，本次仍先驗證獨立服務與共用 viewer。
 
 ## 先前討論與暫存方向
 

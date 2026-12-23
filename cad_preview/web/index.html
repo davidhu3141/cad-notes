@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>模型步驟預覽</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">CAD NOTES / MODEL REPLAY</span><h1 id="project-title">正在載入模型…</h1></div>
+    <div class="header-meta"><span id="data-status" role="status">正在取得所有步驟</span><span id="connection" role="status">正在連線</span></div>
+  </header>
+  <main>
+    <aside class="timeline" aria-label="建模步驟">
+      <div class="section-label">建構過程 <span id="step-count"></span></div>
+      <nav id="steps"></nav>
+      <p class="aside-note">切換步驟，查看當時保存的模型狀態。</p>
+    </aside>
+    <section class="stage" aria-label="模型預覽">
+      <div class="stage-toolbar"><span id="step-position"></span><div><button id="fit" type="button">完整顯示</button><button id="view-top" type="button">俯視</button><button id="view-iso" type="button">立體</button></div></div>
+      <div id="viewport"><p id="loading">正在準備 3D 預覽…</p></div>
+      <div class="viewport-hint">拖曳旋轉 · 滾輪縮放 · 右鍵平移 · 點選物件</div>
+      <div class="transport">
+        <button id="previous" type="button" aria-label="上一步">←</button>
+        <button id="play" type="button">播放</button>
+        <button id="next" type="button" aria-label="下一步">→</button>
+        <input id="scrubber" aria-label="步驟" type="range" min="0" max="0" value="0" step="1">
+      </div>
+      <article class="step-description"><h2 id="step-title"></h2><p id="step-description"></p></article>
+      <p id="offline-notice" role="status" hidden></p>
+    </section>
+    <aside class="inspector" aria-label="物件">
+      <div class="section-label">這一步的物件 <span id="object-count"></span></div>
+      <div id="objects"></div>
+      <div id="selection" hidden>
+        <label for="object-name">顯示名稱</label><input id="object-name" maxlength="100">
+        <span class="field-label">物件 ID</span><code id="object-id"></code>
+        <button id="copy-selection" type="button">複製選取資訊</button>
+        <p class="aside-note">改名與隱藏只影響此分頁，不修改模型程式。</p>
+      </div>
+      <p id="selection-hint" class="aside-note">從模型或清單選取物件。</p>
+    </aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
