@@ -2,11 +2,9 @@
 
 15 顆 AAA 電池並排平躺，中央支撐有淺圓弧槽，槽間保留水平段。外牆頂部有堆疊定位框；底部定位件連同 0.4 mm 薄片分開列印，再翻面黏合。
 
-直接開啟 [index.html](index.html) 可閱讀四輪 prompt、理解摘要及切換預覽圖，不需要 dev server。原始需求與過程分別保留於 [prompt.md](prompt.md) 與 [conversation.md](conversation.md)。
+完整的四輪對話與五張成果圖片請見 [電池盒成果 Markdown](../../showcase/battery-holder.md)。目前以該頁作為整理後的成果與對話紀錄，本目錄保留模型程式、輸出與重現方式。
 
-Prompt 依段落呈現；有教學註解的片語會高亮，滑鼠停留、鍵盤聚焦或點按時顯示浮動註解。按 Escape 或點按外部可關閉。註解涵蓋設計目的、分階段描述、命名、相對位置、尺寸連動、委託決策、參考物件、裝配與列印狀態，以及預覽和驗證的差別，也穿插擠出與用字元表達圖像等觀念。註解另存於 `annotations.json`；原始 prompt 保留在對話記錄，`prompt.md` 是目前可修改的版本。
-
-「擠出」與「偏移」註解另保留 CAD 概念頁入口，目前標示待補。建立概念頁後，可設定該註解的 `concept.href` 加上連結。
+先前的 HTML、教學註解與頁面生成工具保留為早期展示檔案，後續再由 Markdown 延伸。
 
 ## 重現
 
@@ -18,12 +16,9 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe model.py
 .\.venv\Scripts\python.exe validate.py
 .\.venv\Scripts\python.exe render.py
-.\.venv\Scripts\python.exe build_page.py
 ```
 
-修改 `model.py` 的 `Parameters` 預設值後重新執行上述四個程式，即可重建模型、驗證報告、PNG 及展示頁。驗證失敗時請先處理失敗原因，不要將舊預覽當成新模型的驗證結果。
-
-只修改段落註解時，編輯 `annotations.json` 後執行 `build_page.py` 即可。註解以輪次、完整段落與引用片語對應原文；prompt 修改後若對應失效，生成程式會指出需要更新的註解。
+修改 `model.py` 的 `Parameters` 預設值後重新執行上述三個程式，即可重建模型、驗證報告與 PNG。驗證失敗時請先處理失敗原因，不要將舊預覽當成新模型的驗證結果。
 
 建模採 build123d 0.14.0；預覽採 PyVista 0.49.3／VTK 9.7.2 離屏渲染，STL 檢查採 trimesh 5.2.5。套件透過 pip 安裝，不依賴 Blender。離屏渲染仍使用 VTK 可用的圖形後端；本次已在此環境成功產圖。
 

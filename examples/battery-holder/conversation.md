@@ -1,5 +1,7 @@
 # 電池盒：對話記錄
 
+此檔保留早期整理紀錄與原始 prompt。現行的成果與對話展示請見 [電池盒成果 Markdown](../../showcase/battery-holder.md)。
+
 ## 記錄方式
 
 - Markdown 保存對話與理解摘要，`index.html` 是可直接開啟、不需要 dev server 的靜態展示頁。
