@@ -6,7 +6,7 @@
 
 ## 檔案位置
 
-每個模型一份 .md，直接放在 showcase/ 底下；素材依專案放在各自的同名子資料夾：
+每個專案一份 .md，直接放在 showcase/ 底下；素材放在與該專案 Markdown 同名的子資料夾。
 
 ```text
 showcase/
@@ -16,12 +16,12 @@ showcase/
 ├── battery-holder/
 │   ├── loaded_holder.png
 │   └── ...
-├── another-model.md
-└── another-model/
+├── another-project.md
+└── another-project/
     └── ...
 ```
 
-新增模型後，在 showcase/README.md 加入簡短說明與連結。同一模型延續既有檔案。
+新增專案後，在 showcase/README.md 加入簡短說明與連結。同一專案的相關模型、配件和設計迭代都放在同一份 Markdown，按原對話順序整理。
 
 ## 整理原則
 
@@ -38,7 +38,7 @@ showcase/
 ## 對話排版
 
 ```markdown
-# 模型名稱
+# 專案名稱
 
 簡短說明用途與現有成果。
 
@@ -58,7 +58,7 @@ showcase/
 
 僅在這輪確實有模型進度時整理。
 
-![模型預覽](model-name/preview.png)
+![模型預覽](project-name/preview.png)
 ```
 
 問題用二級標題，回覆內的小標題用三級標題。發言、進度與圖片直接呈現，不包在引用區塊裡。
