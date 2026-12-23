@@ -10,11 +10,11 @@
 
 我現在想做電池盒[^purpose]，先給一點 spec 對齊認知[^spec]。
 
-考慮一個平面 F[^reference] 是 length x width[^dimensions] 的長方形，可以讓 15 個 4 號電池並排擺在上面，外加上一些小間隔與周圍留白[^defaults]。
+考慮一個平面 F[^reference] 是 length × width[^dimensions] 的長方形，可以讓 15 個 4 號電池並排擺在上面，外加上一些小間隔與周圍留白[^defaults]。
 
 F 往下擠出電池盒底部厚度。
 
-F 上置中放一個 (length - 電池懸空長度*2) x width x h_inner 的長方體，但長方體頂面改為 ︶︶︶…[^symbols] 以安放電池。
+F 上置中放一個 (length - 電池懸空長度*2) × width × h_inner 的長方體，但長方體頂面改為 ︶︶︶…[^symbols] 以安放電池。
 
 電池盒由 F 的四邊向外偏移出某個厚度的外牆，因此就橫截面而言，其凸包是圓角矩形，圓角的圓心就是 F 的頂點。外牆高度要超過電池放置時的高度，外牆底部切齊電池盒底部。
 
