@@ -2,6 +2,14 @@ import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 
 const $ = (id) => document.getElementById(id);
+const route = location.pathname.match(/^\/replay\/([^/]+)\/?$/);
+const replaySlug = route ? decodeURIComponent(route[1]) : null;
+const projectEndpoint = replaySlug ? `/api/replay/${encodeURIComponent(replaySlug)}` : '/api/project';
+const statusEndpoint = replaySlug ? `${projectEndpoint}/status` : '/api/status';
+if (replaySlug) {
+  $('back-to-showcase').href = `/showcase/${encodeURIComponent(replaySlug)}`;
+  $('back-to-showcase').hidden = false;
+}
 const viewport = $('viewport');
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#f0f1e9');
@@ -182,7 +190,7 @@ async function loadProject() {
   loadingProject = true;
   const nextGeometries = new Map();
   try {
-    const response = await fetch('/api/project', { cache: 'no-store', signal: AbortSignal.timeout(30000) });
+    const response = await fetch(projectEndpoint, { cache: 'no-store', signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw new Error('無法載入模型資料');
     const next = await response.json();
     if (next.schema !== 1 || !next.steps?.length) throw new Error('不支援的模型資料格式');
@@ -231,7 +239,7 @@ async function poll() {
   if (pollBusy) return;
   pollBusy = true;
   try {
-    const response = await fetch('/api/status', { cache: 'no-store', signal: AbortSignal.timeout(1500) });
+    const response = await fetch(statusEndpoint, { cache: 'no-store', signal: AbortSignal.timeout(1500) });
     if (!response.ok) throw new Error('Service unavailable');
     const status = await response.json();
     setConnection(status.state);

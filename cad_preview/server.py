@@ -1,8 +1,9 @@
-"""One loopback-only preview service per project/worktree, managed by any Agent."""
+"""Loopback-only model replay and Markdown showcase, managed by any Agent."""
 
 import argparse
 from contextlib import contextmanager
 import hashlib
+from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
@@ -15,8 +16,10 @@ import threading
 import time
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+from urllib.parse import unquote, quote
 
 from .recorder import atomic_write, encode
+from .showcase import Showcase, find_showcase, markdown_parser
 
 WEB = Path(__file__).parent / "web"
 DEFAULT_IDLE_SECONDS = 30 * 60
@@ -85,7 +88,9 @@ def startup_lock(directory):
 def start(project, *, idle_seconds=DEFAULT_IDLE_SECONDS):
     project, directory = project_paths(project)
     if not (directory / "replay.json").is_file():
-        raise FileNotFoundError("Build the project's replay.json before opening its preview")
+        if not (project / "showcase").is_dir():
+            raise FileNotFoundError("Build replay.json, or start the repo directory to browse showcase")
+        markdown_parser()  # Fail with an actionable install command before launching a child.
     with startup_lock(directory):
         state = read_json(directory / "server.json")
         status = request_service(state)
@@ -154,6 +159,9 @@ class PreviewServer(ThreadingHTTPServer):
 
     def __init__(self, project, port, idle_seconds, instance):
         self.project, self.directory = project_paths(project)
+        repo = find_showcase(self.project)
+        self.showcase = Showcase(repo) if repo else None
+        self.mode = "replay" if (self.directory / "replay.json").is_file() else "showcase"
         self.instance = instance
         self.token = secrets.token_urlsafe(32)
         self.project_id = hashlib.sha256(os.path.normcase(str(self.project)).encode()).hexdigest()
@@ -165,6 +173,7 @@ class PreviewServer(ThreadingHTTPServer):
         self.document_key = None
         self.document_bytes = None
         self.revision = None
+        self.shared_recordings = {}
         super().__init__(("127.0.0.1", port), Handler)
 
     def document(self):
@@ -183,10 +192,35 @@ class PreviewServer(ThreadingHTTPServer):
             return self.document_bytes
 
     def status(self):
-        self.document()
+        if self.mode == "replay":
+            self.document()
+        elif self.showcase:
+            self.revision = hashlib.sha256(encode([
+                (path.name, path.stat().st_mtime_ns, path.stat().st_size)
+                for path in self.showcase.paths()
+            ]).encode()).hexdigest()
+        else:
+            raise FileNotFoundError("No replay or showcase data")
         return {"instance": self.instance, "project": self.project_id,
-                "revision": self.revision,
+                "revision": self.revision, "mode": self.mode,
                 "state": "stopping" if self.closing_at is not None else "running"}
+
+    def shared_recording(self, slug):
+        if not self.showcase:
+            raise FileNotFoundError("No showcase")
+        path = self.showcase.replay_path(slug)
+        with self.mutex:
+            stat = path.stat()
+            key = (stat.st_mtime_ns, stat.st_size)
+            cached = self.shared_recordings.get(path)
+            if cached is None or cached[0] != key:
+                data = path.read_bytes()
+                payload = json.loads(data)
+                if payload.get("schema") != 1 or not payload.get("steps"):
+                    raise ValueError("Invalid recorded steps")
+                cached = (key, data, payload["revision"])
+                self.shared_recordings[path] = cached
+            return cached[1], cached[2]
 
     def activity(self):
         with self.mutex:
@@ -217,12 +251,15 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         pass  # Avoid a constantly growing log from background polling.
 
-    def reply(self, data, status=200, mime="application/json; charset=utf-8"):
+    def reply(self, data, status=200, mime="application/json; charset=utf-8", *,
+              cache_control="no-store", headers=None):
         self.send_response(status)
         self.send_header("Content-Type", mime)
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache_control)
         self.send_header("X-Content-Type-Options", "nosniff")
+        for key, value in (headers or {}).items():
+            self.send_header(key, value)
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -235,6 +272,36 @@ class Handler(BaseHTTPRequestHandler):
             f"127.0.0.1:{port}", f"localhost:{port}",
         }
 
+    def serve_showcase(self, route):
+        showcase = self.server.showcase
+        if not showcase or not (route.startswith("/showcase/") or route == "/showcase"
+                                or (route == "/" and self.server.mode == "showcase")):
+            return False
+        try:
+            self.server.activity()
+            if route in {"/", "/showcase", "/showcase/"}:
+                self.reply(showcase.index(), mime="text/html; charset=utf-8")
+            elif route.startswith("/showcase/assets/"):
+                path = showcase.asset(unquote(route.removeprefix("/showcase/assets/")))
+                mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
+                self.reply(path.read_bytes(), mime=mime,
+                           cache_control="private, max-age=31536000, immutable" if "?v=" in self.path else "private, max-age=60")
+            elif route.startswith("/showcase/files/"):
+                path = showcase.download(unquote(route.removeprefix("/showcase/files/")))
+                self.reply(path.read_bytes(), mime="application/octet-stream", headers={
+                    "Content-Disposition": "attachment; filename*=UTF-8''" + quote(path.name),
+                })
+            else:
+                slug = unquote(route.removeprefix("/showcase/").rstrip("/")).removesuffix(".md")
+                self.reply(showcase.page(slug), mime="text/html; charset=utf-8")
+        except FileNotFoundError:
+            self.reply(b'<h1>Page or image not found</h1><a href="/showcase/">Showcase</a>',
+                       404, "text/html; charset=utf-8")
+        except (ValueError, RuntimeError) as error:
+            self.reply(f'<h1>Showcase unavailable</h1><p>{escape(str(error))}</p>'.encode(),
+                       503, "text/html; charset=utf-8")
+        return True
+
     def do_GET(self):
         if not self.valid_host():
             self.reply(encode({"error": "Unsupported preview address",
@@ -242,9 +309,41 @@ class Handler(BaseHTTPRequestHandler):
             return
         route = self.path.split("?", 1)[0]
         try:
+            if self.serve_showcase(route):
+                return
+            if route.startswith("/replay/"):
+                slug = unquote(route.removeprefix("/replay/").rstrip("/"))
+                try:
+                    self.server.shared_recording(slug)
+                except FileNotFoundError:
+                    self.reply(b'<h1>Recorded steps not found</h1><a href="/showcase/">Showcase</a>',
+                               404, "text/html; charset=utf-8")
+                    return
+                self.server.activity()
+                self.reply((WEB / "index.html").read_bytes(), mime="text/html; charset=utf-8")
+                return
+            if route.startswith("/api/replay/"):
+                is_status = route.endswith("/status")
+                slug = unquote(route.removeprefix("/api/replay/").removesuffix("/status"))
+                try:
+                    data, revision = self.server.shared_recording(slug)
+                except FileNotFoundError:
+                    self.reply(b'{"error":"Recorded steps not found"}', 404)
+                    return
+                if is_status:
+                    status = self.server.status()
+                    status["revision"] = revision
+                    self.reply(encode(status).encode())
+                else:
+                    self.server.activity()
+                    self.reply(data)
+                return
             if route == "/api/status":
                 self.reply(encode(self.server.status()).encode("utf-8"))
             elif route == "/api/project":
+                if self.server.mode != "replay":
+                    self.reply(b'{"error":"This is a showcase service"}', 404)
+                    return
                 with self.server.mutex:
                     self.server.active_transfers += 1
                 try:
@@ -255,7 +354,7 @@ class Handler(BaseHTTPRequestHandler):
                         self.server.last_activity = time.monotonic()
             else:
                 relative = "index.html" if route == "/" else route.removeprefix("/")
-                allowed = {"index.html", "app.js", "style.css", "vendor/three.module.js",
+                allowed = {"index.html", "app.js", "style.css", "showcase.css", "showcase.js", "vendor/three.module.js",
                            "vendor/three.core.js", "vendor/OrbitControls.js"}
                 if relative not in allowed:
                     self.reply(b"{}", 404)
@@ -304,7 +403,7 @@ def serve(project, idle_seconds, instance):
     except OSError:
         server = PreviewServer(project, 0, idle_seconds, instance)
     with server:
-        server.document()  # Validate before publishing the address.
+        server.status()  # Validate before publishing the address.
         atomic_write(directory / "server.json", {
             "pid": os.getpid(), "port": server.server_port,
             "url": f"http://127.0.0.1:{server.server_port}/",

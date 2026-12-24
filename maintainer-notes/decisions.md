@@ -9,7 +9,7 @@
 - 成果 MD 的註解只收錄 You 親自提供文字或已明確 review 通過的內容。電池盒先保留七則這類註解，以 Markdown 腳註呈現；其他 Agent 自行補寫的註解保留在早期資料，等 review 後再決定是否採用。
 - 電池盒先依保存的原始發言整理成「問一／You／Agent」；使用者語句只調整斷句、標點與排版，保留用字遣詞。先前為教學改寫的工作稿不直接代替原始發言。
 - 使用者標籤統一為 You。Agent 可以記錄自然的回覆，只有確實出現的目前理解、模型進度等內容才整理成區塊；現有圖片穿插於對應回覆。
-- 教學、對話 HTML 與編輯器開發先擱置，後續由 Markdown 延伸。另行討論 repo 內建模使用的 step 紀錄與模型 viewer，見下節；匯入既有模型仍不要求重建環境、渲染或編輯器。
+- 教學互動註解與編輯器開發仍暫緩。成果閱讀頁已由共用 server 解析 Markdown，先顯示圖集與簡介，下方呈現正文；Markdown 繼續作為敘述來源。匯入既有模型仍不要求重建環境、渲染或編輯器。
 - `showcase/IMPORTING.md` 提供其他對話匯入的公開指引，根目錄 `AGENTS.md` 提供閱讀入口。
 - `examples/` 內已有的程式、輸出、HTML 與教學檔案先保留；成果頁以 `showcase/` 的 Markdown 為主要紀錄。
 
@@ -21,7 +21,7 @@
 
 完整討論與提案見 [modeling-preview.md](modeling-preview.md)，試作介面與重現方式見 [共用預覽說明](../cad_preview/README.md)。模型做到差不多再整理到 `showcase/`，step 不必同步轉成成果對話。先以電池盒試作，不追溯要求既有成果補做 step。
 
-David 也提出未來可考慮多專案共用服務，並在服務中顯示 Markdown；目前只記錄為後續選項，本次仍先驗證獨立服務與共用 viewer。
+後續已加入根目錄共用成果服務，提供多份 Markdown 與保存的 steps。David 明確指定：由 repo 建模就記錄並展示 steps，不以完成與否區分，也不另設是否展示的選項；外部匯入成果不要求補做。成果整理時保存對應的 `steps.json`。詳見 [showcase-reader.md](showcase-reader.md)。
 
 ## 先前討論與暫存方向
 

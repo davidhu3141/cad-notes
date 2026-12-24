@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title · CAD Notes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/showcase.css">
+  <script src="/showcase.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="wordmark" href="/showcase/">CAD NOTES</a><a href="/showcase/">← 所有成果</a></header>
+  <main>
+    <section class="project-overview" aria-label="成果概覽">
+      $gallery
+      <div class="project-intro">
+        <span class="eyebrow">MODEL SHOWCASE</span>
+        <h1>$title</h1>
+        <div class="summary">$intro</div>
+        <div class="project-meta"><span>$image_count 張圖片</span><span>$questions 輪對話</span></div>
+        <a class="read-button" href="#conversation">閱讀建模對話 ↓</a>
+        $replay_link
+        <a class="source-link" href="$source_url">原始 Markdown ↗</a>
+      </div>
+    </section>
+    <section id="conversation" class="project-body" aria-label="建模對話與成果紀錄">
+      <div class="body-heading"><span class="eyebrow">CONVERSATION &amp; NOTES</span><h2>建模對話與成果紀錄</h2></div>
+      <article class="markdown-body">$body</article>
+    </section>
+  </main>
+  <dialog id="image-dialog" aria-label="圖片放大檢視">
+    <button id="close-image" class="close-image" type="button" aria-label="關閉圖片">關閉 ×</button>
+    <img id="large-image" alt="">
+    <div class="dialog-controls"><button type="button" data-previous aria-label="上一張圖片">←</button>
+      <p id="large-caption"></p><button type="button" data-next aria-label="下一張圖片">→</button></div>
+  </dialog>
+  <p id="service-notice" class="service-notice" role="status" hidden></p>
+</body>
+</html>

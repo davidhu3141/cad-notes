@@ -38,7 +38,15 @@ showcase/README.md 只放成果展示：專案名稱、用途簡介、成果連�
 - 先不要新增或複製 STP／STEP、STL、3MF、OBJ 等模型檔，或原生 CAD 專案檔；成果先用文字與圖片展示，也不必為了匯入另外匯出模型。
 - Repo 中已有的模型、程式或驗證報告可使用既有的相對連結；整理成果無須重新建模、執行或渲染。
 - 註解只收錄 You 親自提供文字，或已明確 review 通過的內容。直接寫成 Markdown 腳註即可；Agent 自行補寫、尚未 review 的註解先不放入成果 MD。
-- Repo 開發與展示工具的討論記在 maintainer-notes/。HTML、教學與編輯器的延伸留待後續。
+- Repo 開發與展示工具的討論記在 maintainer-notes/。共用 server 會由這些 MD 生成成果閱讀頁；匯入時仍只維護 MD 與素材，不另寫專案 HTML。
+
+## Repo 內建模的 steps
+
+由此 repo 建模就記錄 steps，紀錄直接用於展示，不另區分是否展示。模型做到差不多、整理成果時，將 `Recorder` 生成的 `.cad-preview/replay.json` 保存到 `showcase/<專案>/steps.json`，與圖片一起保留；這份展示快照不是 STP 等精確模型檔。
+
+成果頁會從 MD 取得簡介、圖集與正文，並在有對應紀錄時直接提供 steps 入口，不需要額外頁面設定。步驟紀錄不必逐段轉寫成對話，也不必每存一步就更新 showcase。完整使用方式見 [共用預覽說明](../cad_preview/README.md)。
+
+從其他環境匯入的既有成果，仍只整理現有對話、成果與圖片，不要求補做 steps 或重建模型。
 
 ## 文字排版
 

@@ -4,6 +4,8 @@
 
 ## 電池盒試作與後續補充
 
+後續已加入由 Markdown 生成的成果閱讀頁；由 repo 建模就記錄並展示 steps，不以完成與否區分，也沒有額外的展示開關。電池盒的步驟資料已保存到 showcase。最新方向見 [showcase-reader.md](showcase-reader.md)；本頁以下仍保留前期討論脈絡。
+
 - `cad_preview` 提供共用紀錄器、靜態 viewer 與各專案獨立服務。電池盒在原模型中插入六個 checkpoint，不改寫為新的 CAD 操作語言；一般建模仍可不啟用紀錄。
 - 首版使用本機固定版本的 Three.js，直接由 build123d 三角化，不增加 Python 渲染依賴。這是試作選擇，套件建議值與其他 viewer 的取捨仍可再評估。
 - Step 是建模期間的工作紀錄。模型做到差不多，再整理對話、圖片與成果到 `showcase/`，不用每存一步就更新成果 Markdown。

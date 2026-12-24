@@ -1,1 +1,2 @@
 cad_preview/web/vendor/*.js linguist-vendored -whitespace
+showcase/*/steps.json linguist-generated

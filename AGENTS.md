@@ -6,6 +6,6 @@
 
 建模或修改模型程式前，請先閱讀並遵守 [建模規則](rules/modeling.md)。
 
-需要模型步驟紀錄與互動預覽時，參考 [共用預覽試作](cad_preview/README.md)。目前先以電池盒驗證；由 Agent 生成資料、啟動服務並開啟預覽，不要求使用者自行下指令。模型做到差不多後，再整理成果至 `showcase/`。
+使用本 repo 建模時，依 [共用預覽說明](cad_preview/README.md) 記錄並展示 steps；由 Agent 生成資料、啟動服務並開啟預覽，不要求使用者自行下指令。模型做到差不多後，再整理成果與步驟紀錄至 `showcase/`。從其他環境匯入的既有成果不要求補做 steps。
 
 `rules/` 記錄本 repo 對建模 Agent 的工作預期。
