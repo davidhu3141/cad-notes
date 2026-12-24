@@ -159,6 +159,24 @@ class PreviewTests(unittest.TestCase):
         with socket.socket() as released:
             released.bind(("127.0.0.1", state["port"]))
 
+    def test_localhost_alias_and_origin_validation(self):
+        state = start(self.project())
+        for host in (f"127.0.0.1:{state['port']}", f"localhost:{state['port']}"):
+            with urlopen(Request(state["url"], headers={"Host": host})) as response:
+                self.assertEqual(response.status, 200)
+            with urlopen(Request(state["url"] + "api/activity", data=b"{}",
+                                 headers={"Host": host, "Origin": f"http://{host}"})) as response:
+                self.assertEqual(response.status, 200)
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(Request(state["url"], headers={"Host": f"example.invalid:{state['port']}"}))
+        self.assertEqual(caught.exception.code, 403)
+        self.assertIn("url", json.loads(caught.exception.read()))
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(Request(state["url"] + "api/activity", data=b"{}",
+                            headers={"Host": f"localhost:{state['port']}",
+                                     "Origin": "http://example.invalid"}))
+        self.assertEqual(caught.exception.code, 403)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -230,11 +230,15 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def valid_host(self):
-        return self.headers.get("Host") == f"127.0.0.1:{self.server.server_port}"
+        port = self.server.server_port
+        return self.headers.get("Host", "").lower() in {
+            f"127.0.0.1:{port}", f"localhost:{port}",
+        }
 
     def do_GET(self):
         if not self.valid_host():
-            self.reply(b"{}", 403)
+            self.reply(encode({"error": "Unsupported preview address",
+                               "url": f"http://127.0.0.1:{self.server.server_port}/"}).encode(), 403)
             return
         route = self.path.split("?", 1)[0]
         try:
@@ -264,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         origin = self.headers.get("Origin")
-        expected = f"http://127.0.0.1:{self.server.server_port}"
+        expected = f"http://{self.headers.get('Host', '').lower()}"
         if not self.valid_host() or (origin is not None and origin != expected):
             self.reply(b"{}", 403)
             return
